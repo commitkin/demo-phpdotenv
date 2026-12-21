@@ -1,0 +1,79 @@
+Commitkin hosted comparison — phpdotenv PR 621 and Open Accreditation
+Sanitized observations from GitHub Checks, the filtered Actions job and Commitkin production records
+https://github.com/commitkin/demo-phpdotenv/pull/1
+https://github.com/commitkin/demo-phpdotenv/pull/1/checks?check_run_id=157039116899
+
+Result
+App 2043789, check 157039116899, completed with failure on the PR head
+Commitkin comparison 01a29a02-5dec-7b40-93e3-2dd2136de1a0
+Execution 01a29a02-5dee-7e20-a26e-a132e2789bd2
+Verdict regression, reason candidate_failed
+Actions run 50877207287, job 157039142708, attempt 1, workflow completed successfully
+One base and one proposed merge attempt, no retries
+The workflow delivered the test results successfully. The App reported a regression.
+
+Base             Tests 86 Assertions 2546 Errors 0 Failures 0
+Proposed merge   Tests 86 Assertions 2481 Errors 2 Failures 1
+
+The counts come from the filtered PHPUnit summaries. The production record confirms
+86 on the passing side. Its failed-side record contains a diagnostic and failure digest
+instead of a test total. That digest matches all three failures from both local runs,
+where 83 cases passed and none were skipped.
+
+Diagnostic excerpt, with the input omitted
+Dotenv\Exception\InvalidFileException: Failed to parse dotenv file. Encountered a missing closing quote
+/work/backend/vendor/vlucas/phpdotenv/src/Parser/Parser.php:30
+
+Open Accreditation compares its shell reader with the parser used by Laravel.
+The two parser errors occurred in test_the_documented_divergence_classes_are_documented.
+One case had no previous assignment. The other expected an earlier assignment to survive.
+The assertion failure occurred in test_the_queue_note_agrees_with_phpdotenv_or_names_the_divergence.
+That scenario expected the earlier queue setting to survive a later unfinished value.
+All three inputs were malformed. The change deliberately makes a missing quote explicit.
+
+Revisions
+Upstream parent d704058e763a9896d3eb06e615a0a667be36b0a7
+Upstream change 3f7ae97193841c9cb125ab9edf565656151c7f7a
+Demo base 8a2846b14cd73b24b46e1a28c3a13c1a5b5fea8d
+Demo head 186cf1b920b1a22c91347ad32d90120249b2a48d
+Proposed merge 0df928ac81b60e680256bfda64b70a4bbc0d4413
+Head and proposed merge tree f74bfec607d93931efdbdaa4adc4188d52e30d46
+Consumer original 66699c250e2e18d51eca49081a167907d1f36e8c
+Consumer native fork 9cd038f20b4ef568af0f6535328e651a35f338b0
+Directory backend
+Command vendor/bin/phpunit tests/Feature/DotenvReaderMatchesPhpDotenvTest.php
+Linux amd64, PHP 8.5.14, Composer 2.11.4, PHPUnit 13.4.6
+Image composer:2.11.4@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646
+Runner binary SHA-256 303a24a9cbad059e01d9125a49a9f2644bd1ac4c9e514043e05c713323fd8737
+Workflow SHA-256 925097c14269bfb8b290b22302c58ca33a24df5646036bd685617cedde6d0899
+Hosted base ZIP and verified install SHA-256 ba0fe6ff3ae2aca611e65b3a7416e2b4d054f54d4e13ce7fb90096e97e2f387c
+Hosted merge ZIP and verified install SHA-256 4ab6ba6636dc7fa6192e53873c2ee08df6317a99dcf2ac5794a53108add482e6
+Both used the locked v5.7.0 label. The runner checked the installed files and observed the loaded package.
+Unchanged other packages 126
+Other dependency digest 02146712f576a05c0c4b07540b6181f33717471603dbb05087b7ad2fcbc6d5b7
+Failure signature SHA-256 7c299d8bbd095abcb2286cfe156440a3a1a75b685b2bf015747ecec133d6ab1f
+
+Source and setup
+https://github.com/phpdotenv/phpdotenv/pull/621
+Both producer snapshots retain the original BSD 3-Clause license and 89 unchanged paths
+relative to their respective upstream revisions. Both omit the same six .github files
+including workflows static.yml and tests.yml, CODE_OF_CONDUCT.md, CONTRIBUTING.md,
+FUNDING.yml and SECURITY.md. The four-file PR diff matches upstream.
+The native fork preserves all 669 original files and modes. It adds only the Commitkin workflow.
+https://github.com/commitkin/demo-open-accreditation/blob/9cd038f20b4ef568af0f6535328e651a35f338b0/.github/workflows/commitkin-compatibility.yml
+All five inherited workflows were manually disabled before allowing jobs.
+Only the final command differs from the generated workflow. Its console filter allows
+numeric summaries and preserves the runner exit code and structured reporting.
+The local CLI does not recognize the customized workflow as the standard replay template.
+The separate local comparison used the same PHP adapter and image directly.
+Local archives used normalized source times and have different ZIP digests from Actions.
+
+Scope
+https://github.com/reisi007/open-accreditation/issues/58
+https://github.com/reisi007/open-accreditation/blob/66699c250e2e18d51eca49081a167907d1f36e8c/.github/dependabot.yml#L8-L20
+The downstream report described 14 cases after a dependency refresh to v5.8.0.
+The pinned Dependabot configuration identifies three affected rows.
+Local checks of stacked PR 622 (7f5e066df3a8) and v5.8.0 source (96149103e62a)
+also found those same three cases with the other dependencies held fixed.
+Only the selected test file ran. The reported 14 were not reproduced.
+See control.log for the independent local revert. No endorsement is implied.

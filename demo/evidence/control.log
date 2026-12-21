@@ -1,0 +1,38 @@
+Local control for the phpdotenv PR 621 replay
+Independent of the hosted GitHub check
+
+Consumer revision 66699c250e2e18d51eca49081a167907d1f36e8c
+Original test https://github.com/reisi007/open-accreditation/blob/66699c250e2e18d51eca49081a167907d1f36e8c/backend/tests/Feature/DotenvReaderMatchesPhpDotenvTest.php#L666
+Test SHA-256 33778f3b52643df730ab38ff7ac31fb07dfc662a3a18b16969850e010f1f3086
+Lock SHA-256 b8c05457d5843a9e0ac374378d8877ccea3d032d90d9f1aeb473d6a1f21f09a1
+Directory backend
+Command vendor/bin/phpunit tests/Feature/DotenvReaderMatchesPhpDotenvTest.php
+Linux amd64, PHP 8.5.14, Composer 2.11.4, PHPUnit 13.4.6
+Image composer:2.11.4@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646
+
+Producer parent d704058e763a9896d3eb06e615a0a667be36b0a7
+Producer candidate 3f7ae97193841c9cb125ab9edf565656151c7f7a
+Control retained the candidate and restored only src/Parser/Lines.php from the parent.
+The other changed files were documentation and upstream tests excluded by Composer.
+The separately rebuilt control ZIP therefore matched the parent ZIP byte for byte.
+
+Each attempt installed a verified ZIP in a fresh offline container.
+All ZIPs used the locked v5.7.0 label.
+Both candidate attempts used the identical candidate ZIP.
+Other packages 126
+Other dependency digest 02146712f576a05c0c4b07540b6181f33717471603dbb05087b7ad2fcbc6d5b7
+Parent and control ZIP SHA-256 7ef960483563c51e53495c62415e6ee08eb48112633ca67086b1b3e817806e80
+Candidate ZIP SHA-256 e678be88b620b5be447dd58fdcd41e9799404a95491ef3364401a036c914def1
+Installed candidate Lines.php SHA-256 99be5fb76f2c95a6d176344181e3b663eb14807277397be24e36687e2d2227e4
+Installed control Lines.php SHA-256 2169d4e27da1f24fc6285dbd1f9413604df559aa6ee1c3ee437712aaff5f1976
+
+Parent     86 passed   2546 assertions   0 errors   0 failures   0 skipped
+Candidate  83 passed   2481 assertions   2 errors   1 failure    0 skipped
+Repeat     83 passed   2481 assertions   2 errors   1 failure    0 skipped
+Control    86 passed   2546 assertions   0 errors   0 failures   0 skipped
+
+Control PHPUnit summary
+OK (86 tests, 2546 assertions)
+
+This isolates the changed handling of invalid input. The control does not show that a fix shipped.
+No consumer source, fixture values or raw logs are included.
